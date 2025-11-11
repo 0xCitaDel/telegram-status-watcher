@@ -1,0 +1,71 @@
+# === Environment Files ===
+.env
+.env.*
+!.env.example
+
+# === OS ===
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# === Node.js / JavaScript ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg*
+.Python
+env/
+venv/
+.venv/
+ENV/
+*.manifest
+pip-log.txt
+pip-delete-this-directory.txt
+
+# === Build Output ===
+dist/
+build/
+coverage/
+.tmp/
+.cache/
+.next/
+out/
+.svelte-kit/
+.nuxt/
+.vite/
+.astro/
+
+# === Logs ===
+logs/
+*.log
+*.out
+*.err
+npm-debug.log*
+yarn-debug.log*
+
+# === Custom project assets ===
+# uploads/
+# media/
+# storage/
+# tmp/
+# data/

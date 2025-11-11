@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:16
+    container_name: postgres16
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: telemon
+    volumes:
+      - dev_db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: always
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: password
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    restart: always
+
+  alembic:
+    container_name: alembic
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.listener.dev
+    volumes:
+      - ./src/shared:/app/shared
+      - ./alembic.ini:/app/
+      - ./migrations:/app/migrations
+    command: alembic --config alembic.ini upgrade head
+    env_file:
+      - ../.env.dev
+    depends_on:
+      - db
+    networks:
+      - default
+
+  telegram_watcher:
+    container_name: telegram_watcher
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.listener.dev
+    restart: always
+    volumes:
+      - ./src/shared:/app/shared
+      - ./alembic.ini:/app/alembic.ini
+      - ./migrations:/app/migrations
+    env_file:
+      - ../.env.dev
+    depends_on:
+      - db
+
+volumes:
+  dev_db_data:
